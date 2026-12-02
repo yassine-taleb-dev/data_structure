@@ -164,6 +164,34 @@ public:
             }
         }
     }
+    void reverse()
+    {
+        Node *prev, *next, *current;
+        prev = NULL;
+        current = first;
+        next = current->next;
+        while (next != NULL) // curr!=NULL
+        {
+            next = current->next;
+            current->next = prev;
+            prev = current;
+            current = next;
+        }
+        first = prev;
+    }
+    int search(int element)
+    {
+        Node *curr = first;
+        int pos = 0;
+        while (curr != NULL)
+        {
+            if (curr->item == element)
+                return pos;
+            curr = curr->next;
+            pos++; // pos=pos+1)
+        }
+        return -1;
+    }
     void print()
     {
 
@@ -184,8 +212,10 @@ int main()
     l.insertAtPos(1, 20);
     l.insertFirst(0);
     l.insertLast(50);
-    l.removeFirst();
-    l.removeLast();
-    l.remove(30);
-    l.print();
+    cout << l.search(60) << endl;
+    // l.removeFirst();
+    // l.removeLast();
+    // l.remove(30);
+    // l.reverse();
+    // l.print();
 }
