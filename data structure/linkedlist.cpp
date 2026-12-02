@@ -79,6 +79,91 @@ public:
             }
         }
     }
+    void removeFirst() // popfront
+    {
+        if (length == 0)
+
+            cout << "Empty list can't remove" << endl;
+        else if (length == 1)
+        {
+            delete first;
+            last = first = NULL;
+            length++;
+        }
+        else
+        {
+            Node *current = first;
+            first = first->next;
+            delete current;
+            length--;
+        }
+    }
+    void removeLast()
+    {
+        if (length == 0)
+            cout << "ERROR: EMPTY LIST" << endl;
+        else if (length == 1)
+        {
+            delete first;
+            last = first = NULL;
+            length--;
+        }
+        else
+        {
+            Node *current = first->next;
+            Node *trailCurrent = first;
+            while (current != last)
+            {
+                trailCurrent = current;
+                current = current->next;
+            }
+            delete current;
+            trailCurrent->next = NULL;
+            last = trailCurrent;
+            length--;
+        }
+    }
+    void remove(int element)
+    {
+        if (isEmpty())
+        {
+            cout << "Empty list can't remove" << endl;
+            return;
+        }
+        Node *current, *previous;
+        if (first->item == element)
+        {
+            current = first;
+            first = first->next;
+            delete current;
+            length--;
+            if (length == 0)
+                last = NULL;
+        }
+        else
+        {
+            current = first->next;
+            previous = first;
+            while (current != NULL)
+            {
+                if (current->item == element)
+                    break;
+                previous = current;
+                current = current->next;
+            }
+
+            if (current == NULL)
+                cout << "The element not found";
+            else
+            {
+                previous->next = current->next;
+                if (current == last)
+                    last = previous;
+                delete current;
+                length--;
+            }
+        }
+    }
     void print()
     {
 
@@ -97,7 +182,10 @@ int main()
     l.insertLast(30);
     l.insertLast(40);
     l.insertAtPos(1, 20);
-    // l.insertFirst(0);
-    // l.insertLast(50);
+    l.insertFirst(0);
+    l.insertLast(50);
+    l.removeFirst();
+    l.removeLast();
+    l.remove(30);
     l.print();
 }
