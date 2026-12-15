@@ -85,7 +85,7 @@ int main()
 {
     int arr[] = {2, -1, 4, 7, 0};
     int n = sizeof(arr) / sizeof(arr[0]);
-    quickSort2(arr, 0, n - 1);
+    // quickSort1(arr, 0, n);
     quickSort2(arr, 0, n - 1);
     for (int i = 0; i < n; i++)
     {
