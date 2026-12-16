@@ -45,7 +45,7 @@ void print(int arr[], int n)
 int main()
 {
     int arr[] = {90, 10, 40, 70, 5};
-    int n = sizeof(arr) / sizeof(arr[0]);
+    int n = sizeof(arr) / sizeof(arr[0]); // 5*4=20=> 20/4=>5
 
     heapSort(arr, n);
     print(arr, n);
